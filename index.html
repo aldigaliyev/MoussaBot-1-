@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackBot Moussa – 1xBet Burkina Faso</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 220px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<div id="loading" class="loading-screen">
+  <p>Chargement du HackBot Moussa…</p>
+</div>
+
+<div id="main" class="hidden">
+
+<header class="bg-gray-800 p-4 text-center">
+  <h1 class="text-xl font-bold text-green-400">
+    HackBot Moussa – 1xBet Burkina Faso 🇧🇫
+  </h1>
+</header>
+
+<section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+
+  <h2 class="text-3xl md:text-5xl font-bold mb-4">
+    Prédictions IA – Gains réels
+  </h2>
+
+  <p class="text-yellow-300 mb-4 font-semibold">
+    👋 Bienvenue, vous êtes sur le HackBot officiel de Moussa
+  </p>
+
+  <p class="max-w-xl text-gray-300 mb-6">
+    Système IA réservé aux joueurs du Burkina Faso.  
+    Aviator, Mines et Penalty avec signaux précis.
+  </p>
+
+  <input
+    id="userId"
+    type="text"
+    placeholder="ID 1xBet (doit commencer par 149)"
+    class="bg-gray-700 p-3 rounded-md mb-4 w-full max-w-sm"
+  />
+
+  <button
+    id="connectBtn"
+    class="bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded-xl font-semibold">
+    Connecter le compte
+  </button>
+
+  <div id="success" class="hidden mt-6 text-green-400 font-bold">
+    <p>ID <span id="displayId"></span> connecté ✅</p>
+    <button
+      id="signalBtn"
+      class="mt-4 bg-green-500 hover:bg-green-600 px-6 py-2 rounded-xl">
+      Recevoir les signaux
+    </button>
+  </div>
+
+  <div id="depositBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mt-6">
+    <h3 class="text-xl font-bold mb-2">⚠️ Dépôt requis</h3>
+    <p class="mb-4">
+      Dépôt minimum requis : <strong>1200</strong>
+    </p>
+
+    <a
+      href="https://reffpa.com/L?tag=d_4869057m_97c__[]general[]_d173877_l229234_adaptive_banner&site=4869057&ad=97&r=registration"
+      target="_blank"
+      class="bg-yellow-400 text-black px-4 py-2 rounded-lg font-bold inline-block">
+      S’inscrire sur 1xBet
+    </a>
+
+    <div class="mt-4 bg-red-800 p-3 rounded font-bold">
+      Code promo : <span class="text-green-400">BF451</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- FAKE WINNERS -->
+<section class="bg-gray-800 py-10 px-6 text-center">
+  <h3 class="text-2xl font-bold text-green-400 mb-6">
+    🏆 Dernières victoires en direct
+  </h3>
+
+  <div id="winners"
+       class="max-w-4xl mx-auto grid md:grid-cols-2 gap-3 text-green-300 text-sm text-left">
+  </div>
+</section>
+
+<section class="bg-black py-10 text-center">
+  <h3 class="text-green-400 font-bold mb-3">[ Console système ]</h3>
+  <div class="console-box mx-auto max-w-3xl text-left">
+    <p>[INFO] IA active</p>
+    <p>[INFO] Serveur Burkina Faso connecté</p>
+  </div>
+</section>
+
+<footer class="text-center text-gray-500 text-sm py-6">
+  © 2025 HackBot Moussa – Non affilié à 1xBet
+</footer>
+
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+}, 2000);
+
+document.getElementById("connectBtn").onclick = () => {
+  const id = document.getElementById("userId").value.trim();
+  if (!/^149\d{5,}$/.test(id)) {
+    alert("L’ID doit commencer par 149");
+    return;
+  }
+  document.getElementById("displayId").innerText = id;
+  document.getElementById("success").classList.remove("hidden");
+};
+
+document.getElementById("signalBtn").onclick = () => {
+  document.getElementById("depositBox").classList.remove("hidden");
+};
+
+// Fake winners
+const data = [
+  "149234781 – 100 000 FCFA",
+  "149882190 – 72 000 FCFA",
+  "149556701 – 48 000 FCFA",
+  "149998112 – 120 000 FCFA",
+  "149441209 – 65 000 FCFA",
+  "149770332 – 90 000 FCFA",
+  "149302118 – 110 000 FCFA"
+];
+
+const box = document.getElementById("winners");
+
+function render() {
+  box.innerHTML = "";
+  data.slice(0,6).forEach(w =>
+    box.innerHTML += `<p>👤 ID ${w}</p>`
+  );
+}
+
+render();
+setInterval(() => {
+  data.push(data.shift());
+  render();
+}, 4000);
+</script>
+
+</body>
+</html>
